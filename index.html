@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Audio -->
+    <audio id="backgroundMusic" loop>
+        <source src="Sound/Interstellar Sound Effects.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="audioCap" loop preload="auto">
+        <source src="Sound/AudioCap.mp3" type="audio/mpeg">
+        <source src="Sound/AudioCap.wav" type="audio/wav">
+    </audio>
+
+    <!-- Background -->
+    <div id="p5-canvas"></div>
+
+    <!-- Centered start: button then typing text -->
+    <div class="container">
+        <div id="textDisplay" class="text-display"></div>
+    </div>
+    <div id="zoneRed" class="zone-red" aria-hidden="true">Zone Red</div>
+    <div id="zoneBlue" class="zone-blue" aria-hidden="true">Zone Blue</div>
+    <div id="zoneGreen" class="zone-green" aria-hidden="true">Zone Green</div>
+    <div id="zoneRgb" class="zone-rgb" aria-hidden="true">Zone RGB</div>
+    <div id="anxietyWord" class="anxiety-word" aria-hidden="true">ANXIETY</div>
+    <div id="angerText" class="anger-text" aria-hidden="true">The world is angry when you're angry.</div>
+    <div id="societyWord" class="society-word" aria-hidden="true">SOCIETY</div>
+    <div id="excitedWord" class="excited-word" aria-hidden="true">EXCITED</div>
+    <div id="anxiousSentence" class="anger-text" aria-hidden="true">The world around you appears anxious when you construct it that way.</div>
+    <div id="happySentence" class="anger-text" aria-hidden="true">The world appears happy and calm when you are!</div>
+    <div id="vrProceedText" class="vr-proceed-text" aria-hidden="true">Now proceed to the VR Component stage</div>
+    <button id="startButton" class="start-button glass-button">Start the Experience</button>
+    <button id="startOverBtn" class="start-over-icon" aria-label="Start over">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+        </svg>
+    </button>
+
+    <button id="narrationSoundBtn" class="narration-sound-btn" aria-label="Toggle narration voice" title="Speaker on / Text only">
+        <span class="narration-sound-icon narration-sound-on">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+        </span>
+        <span class="narration-sound-icon narration-sound-off">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <line x1="23" y1="9" x2="17" y2="15"/>
+                <line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+        </span>
+        <span class="narration-sound-label">Speaker on</span>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

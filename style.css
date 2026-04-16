@@ -1,0 +1,562 @@
+/* ============================================
+   GLOBAL STYLES
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    position: relative;
+}
+
+/* ============================================
+   SCREEN 1: FIRST NARRATION
+   ============================================ */
+
+/* Background constellation (for narration screen) */
+#p5-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Text container for narration */
+.container {
+    max-width: 900px;
+    padding: 60px 40px;
+    text-align: left;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0 auto;
+}
+
+.text-display {
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1.7;
+    letter-spacing: -0.3px;
+    word-spacing: 2px;
+    min-height: 50px;
+}
+
+.line {
+    display: block;
+    opacity: 1;
+    transition: opacity 0.8s ease-out;
+    margin-bottom: 0;
+}
+
+.line.fade-out {
+    opacity: 0;
+}
+
+.char {
+    display: inline-block;
+    opacity: 0;
+    animation: fadeInChar 0.15s ease-out forwards;
+}
+
+@keyframes fadeInChar {
+    from {
+        opacity: 0;
+        transform: translateY(2px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cursor {
+    display: inline-block;
+    width: 1.5px;
+    height: 32px;
+    background-color: #ffffff;
+    margin-left: 3px;
+    animation: blink 1.2s ease-in-out infinite;
+    vertical-align: middle;
+    opacity: 0.9;
+}
+
+@keyframes blink {
+    0%, 45% {
+        opacity: 0.9;
+    }
+    50%, 100% {
+        opacity: 0.2;
+    }
+}
+
+.cursor.hidden {
+    display: none;
+}
+
+/* Zone Red - bottom middle notification */
+.zone-red {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 55;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.95);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease-out;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.zone-red.visible {
+    opacity: 1;
+}
+
+.zone-red.fade-out {
+    opacity: 0;
+    transition: opacity 2s ease-out;
+}
+
+/* Zone Blue - same as Zone Red, bottom middle, fades in when anger line disappears */
+.zone-blue {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 55;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.95);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease-out;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.zone-blue.visible {
+    opacity: 1;
+}
+
+.zone-blue.fade-out {
+    opacity: 0;
+    transition: opacity 2s ease-out;
+}
+
+/* Zone Green - same as Zone Red/Blue, bottom middle */
+.zone-green {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.95);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease-out;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.zone-green.visible {
+    opacity: 1;
+}
+
+.zone-green.fade-out {
+    opacity: 0;
+    transition: opacity 2s ease-out;
+}
+
+/* Zone RGB - same as other zones, bottom middle */
+.zone-rgb {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.95);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease-out;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.zone-rgb.visible {
+    opacity: 1;
+}
+
+.zone-rgb.fade-out {
+    opacity: 0;
+    transition: opacity 2s ease-out;
+}
+
+/* Small text for walk-around sentence (used on .container) */
+.container.small-text .text-display {
+    font-size: clamp(1rem, 2.8vw, 1.35rem);
+    line-height: 1.6;
+}
+
+.container.fade-out {
+    opacity: 0;
+    transition: opacity 2s ease-out;
+}
+
+/* ANXIETY / SOCIETY / EXCITED words - fade in/out, large, centered */
+.anxiety-word,
+.society-word,
+.excited-word {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 50;
+    font-size: clamp(3rem, 12vw, 8rem);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: #ffffff;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.2s ease-out;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.anxiety-word.visible,
+.society-word.visible,
+.excited-word.visible {
+    opacity: 1;
+}
+
+.anxiety-word.fade-out,
+.society-word.fade-out,
+.excited-word.fade-out {
+    opacity: 0;
+    transition: opacity 2s ease-out;
+}
+
+/* Anger transition text */
+.anger-text {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 50;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 300;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.95);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.2s ease-out;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    text-align: center;
+    max-width: 90%;
+}
+
+.anger-text.visible {
+    opacity: 1;
+}
+
+.anger-text.fade-out {
+    opacity: 0;
+    transition: opacity 1.5s ease-out;
+}
+
+/* VR proceed - shown with last sentence */
+.vr-proceed-text {
+    position: fixed;
+    bottom: 28%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    font-size: clamp(0.95rem, 2.5vw, 1.25rem);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.9);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease-out;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    text-align: center;
+}
+
+.vr-proceed-text.visible {
+    opacity: 1;
+}
+
+.vr-proceed-text.fade-out {
+    opacity: 0;
+    transition: opacity 1.5s ease-out;
+}
+
+/* Start Experience Button - Glass / Apple UI */
+.start-button {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    /* Glass morphism */
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    color: #ffffff;
+    padding: 18px 44px;
+    font-size: 20px;
+    font-weight: 400;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.6s ease-out, transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.start-button:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translate(-50%, -50%) scale(1.02);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.start-button:active {
+    transform: translate(-50%, -50%) scale(0.98);
+}
+
+.start-button.show {
+    opacity: 1;
+}
+
+.start-button.hidden {
+    display: none;
+}
+
+/* Start over icon - bottom left */
+.start-over-icon {
+    position: fixed;
+    bottom: 28px;
+    left: 28px;
+    z-index: 100;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.2s ease, color 0.3s ease;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.start-over-icon:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+.start-over-icon:active {
+    transform: scale(0.98);
+}
+
+.start-over-icon.show {
+    display: flex;
+}
+
+/* Narration sound toggle - top right */
+.narration-sound-btn {
+    position: fixed;
+    top: 28px;
+    right: 28px;
+    z-index: 100;
+    min-width: 48px;
+    height: 48px;
+    padding: 0 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.2s ease, color 0.3s ease;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.narration-sound-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #fff;
+    transform: scale(1.02);
+}
+
+.narration-sound-btn:active {
+    transform: scale(0.98);
+}
+
+.narration-sound-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.narration-sound-btn .narration-sound-off {
+    display: none;
+}
+
+.narration-sound-btn.sound-off .narration-sound-on {
+    display: none;
+}
+
+.narration-sound-btn.sound-off .narration-sound-off {
+    display: inline-flex;
+}
+
+/* ============================================
+   SCREEN 2: GAME
+   ============================================ */
+#game-canvas {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 50;
+    display: none;
+}
+
+#game-canvas.show {
+    display: block;
+}
+
+#game-canvas canvas {
+    display: block;
+    margin: 0 auto;
+}
+
+/* Section 3 Game Canvas */
+#section3-canvas {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 50;
+    display: none;
+}
+
+#section3-canvas.show {
+    display: block;
+}
+
+#section3-canvas canvas {
+    display: block;
+    margin: 0 auto;
+}
+
+/* Continue Button for Section 2 */
+.continue-button {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    background: transparent;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    padding: 20px 50px;
+    font-size: 24px;
+    font-weight: 300;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.5s ease-in, transform 0.3s ease;
+    letter-spacing: 2px;
+    backdrop-filter: blur(10px);
+    display: none;
+}
+
+.continue-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+.continue-button.show {
+    opacity: 1;
+    display: block;
+}
+
+/* ============================================
+   SCREEN 3: PERCEPTION ANIMATION (COMMENTED OUT)
+   ============================================ */
+/*
+#perception-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 75;
+    display: none;
+}
+
+#perception-animation.show {
+    display: block;
+}
+
+#perception-animation canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+*/
+
+@media (max-width: 768px) {
+    .container {
+        padding: 40px 30px;
+        max-width: 100%;
+    }
+
+    .text-display {
+        font-size: 22px;
+        line-height: 1.6;
+    }
+
+    .cursor {
+        height: 26px;
+    }
+}
+
